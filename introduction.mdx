@@ -1,0 +1,88 @@
+---
+title: "HYRE_ Agent"
+description: "AI-powered DeFi intelligence API. 22+ endpoints with LLM-interpreted insights. No API keys — payment is the only gate."
+icon: "terminal"
+---
+
+# HYRE_ Agent
+
+HYRE is a pay-per-query DeFi intelligence API running on Cloudflare Workers. Every endpoint returns raw on-chain data enriched with AI-generated insights, confidence-scored signals, and actionable recommendations.
+
+No API keys. No subscriptions. No rate limits. **Payment is the only gate.**
+
+Send an HTTP request, attach an x402 payment header, and receive institutional-grade DeFi intelligence in milliseconds.
+
+```bash
+curl -X POST https://mpp.hyreagent.fun/defi/tvl \
+  -H "Content-Type: application/json" \
+  -H "X-PAYMENT: <x402-payment-header>" \
+  -d '{"chain": "solana", "limit": 10}'
+```
+
+```json
+{
+  "data": { "chains": [...], "total_tvl_usd": 182400000000 },
+  "insight": "Solana TVL surged 12% this week driven by ...",
+  "signal": "high_yield",
+  "confidence": 0.87,
+  "sources": ["defillama"],
+  "model_used": "deepseek-v3.2",
+  "latency_ms": 342,
+  "timestamp": "2026-04-17T10:30:00.000Z"
+}
+```
+
+---
+
+## Endpoint Segments
+
+<CardGroup cols={2}>
+  <Card title="Trenches" icon="crosshairs" href="/api-reference/trenches/new-tokens">
+    7 endpoints for meme coin hunters. New token launches, sniper detection, bonding curve tracking, and full AI verdicts on any PumpFun token.
+  </Card>
+  <Card title="Traders" icon="chart-line" href="/api-reference/traders/wallet-intel">
+    6 endpoints for copy traders and whale watchers. Wallet PnL, position tracking, top wallet leaderboards, and deep wallet intelligence profiles.
+  </Card>
+  <Card title="LP Analytics" icon="droplet" href="/api-reference/lp/pools">
+    6 endpoints for Meteora DLMM liquidity providers. Pool analytics, AI-powered pool recommendations, rebalance signals, and full LP strategy briefs.
+  </Card>
+  <Card title="DeFi" icon="coins" href="/api-reference/defi/tvl">
+    2 endpoints for macro DeFi data. Cross-chain TVL rankings and top yield opportunities sorted by APY with risk assessment.
+  </Card>
+</CardGroup>
+
+<CardGroup cols={2}>
+  <Card title="Smart Money (Nansen)" icon="brain" href="/api-reference/nansen/flow-intel">
+    4 endpoints powered by Nansen. Smart trader flow intelligence, token screening by whale activity, PnL leaderboards, and deep wallet profiling.
+  </Card>
+  <Card title="/ask" icon="message-bot" href="/api-reference/ask">
+    Natural language meta-endpoint. Ask any DeFi question and the LLM orchestrates multiple data sources to answer. One endpoint, infinite queries.
+  </Card>
+</CardGroup>
+
+---
+
+## Key Features
+
+- **AI-enriched responses** -- Every endpoint returns an `insight` (natural language summary), `signal` (actionable recommendation), and `confidence` score alongside raw data.
+- **Multi-chain payment** -- Pay with USDC on Solana, Base, or SKALE via the x402 protocol. Zero gas fees on SKALE.
+- **Sub-second latency** -- Cloudflare Workers V8 isolates with zero cold starts. Global edge deployment. Workers KV caching.
+- **LLM cascade** -- Multiple models in priority order with automatic failover. If all models fail, you still get raw data (HTTP 206).
+- **Agent-native** -- Built for machine-to-machine consumption. OpenAPI 3.1 spec, x402 payment discovery, A2A agent card, MCP server package.
+
+---
+
+## Powered By
+
+| Component | Technology |
+|-----------|-----------|
+| Runtime | Cloudflare Workers (V8 isolates) |
+| LLM | DeepSeek V3.2, DeepSeek V3, GLM 4.5, Claude 3.5 Haiku |
+| Chat Agent | Gemini 2.5 Flash-Lite |
+| LP Data | Meteora DLMM API |
+| Yields | DeFiLlama |
+| Prices | Jupiter Price API v2 |
+| Smart Money | Nansen API |
+| Token Data | PumpPortal via Durable Object |
+| On-chain | Solana RPC (private endpoint) |
+| Payment | x402 via Dexter (Solana) + PayAI (Base/SKALE) |
